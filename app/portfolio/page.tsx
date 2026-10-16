@@ -112,18 +112,18 @@ export default function PortfolioPage() {
       status: "live",
     },
     {
-      title: "Carbon AI — Voice Calling Agent & Analyst",
-      category: "AI SaaS • Automated Telephony",
-      image: "/portfolio/carbon-ai.png",
+      title: "ParshAgent — Autonomous AI Calling & WhatsApp CRM",
+      category: "AI SaaS • Sales Engine",
+      image: "/portfolio/parshagent.png",
       description:
-        "An advanced AI voice agent dashboard that automates outbound/inbound phone calls, transcribes voice in real-time, and analyzes user sentiment with executive summaries.",
+        "An autonomous AI sales engine that automatically calls new inquiries in fluid Hindi & English within 60s, qualifies leads, sends instant WhatsApp quotations, and books appointments on your calendar.",
       outcomes: [
-        "Autonomous Voice Calling",
-        "Real-Time Call Transcription",
-        "Sentiment & Lead Analysis",
+        "Autonomous AI Voice Calling",
+        "Official Meta WhatsApp CRM",
+        "60s Instant Lead Response",
       ],
-      tech: ["React", "Next.js", "Twilio API", "Generative AI", "WebSockets"],
-      href: "https://carbon-ai-chi.vercel.app/",
+      tech: ["Next.js", "React", "AI Voice Engine", "WhatsApp Cloud API", "FastAPI"],
+      href: "https://www.parshagent.com/",
       status: "live",
     },
     {
@@ -187,22 +187,6 @@ export default function PortfolioPage() {
       status: "live",
     },
     {
-      title: "Medexia Journal – Academic Publishing Website",
-      category: "Journal & Research Website",
-      image: "/portfolio/medexia.png",
-      description:
-        "A professional international journal website built for research publication, article access, and author submissions with trust-focused design.",
-      outcomes: [
-        "Responsive Publishing Platform",
-        "SEO Optimized Structure",
-        "Author Submission Ready Pages",
-        "Professional Academic Branding",
-      ],
-      tech: ["Next.js", "React", "Tailwind CSS", "SEO"],
-      href: "https://www.medexiajournal.org/",
-      status: "live",
-    },
-    {
       title: "Kharka Mining LLP – Asset Website",
       category: "Mining & Industrial Asset",
       image: "/portfolio/kharka-mining-llp.png",
@@ -245,18 +229,18 @@ export default function PortfolioPage() {
       status: "live",
     },
     {
-      title: "Him Cream Naturals — QR Ordering System",
-      category: "Restaurant Tech • QR Ordering",
+      title: "HimCream Naturals — Artisanal Ice Cream Brand Website",
+      category: "Food & Beverage • Brand Website",
       image: "/portfolio/him-cream.png",
       description:
-        "A complete QR-based ordering system deployed for Him Cream Naturals, enabling customers to scan and order directly from their table.",
+        "A premium brand showcase website built for Udaipur's premier 100% natural fruit ice cream parlour, featuring artisan flavour stories, café location details, and integrated contactless table QR ordering.",
       outcomes: [
-        "QR Menu System Live",
-        "Table-Based Ordering Flow",
-        "Deployed in Udaipur Store",
+        "Artisanal Brand Storytelling",
+        "100% Real Fruit Flavours Showcase",
+        "Integrated Table QR Ordering",
       ],
-      tech: ["Next.js", "MongoDB", "QR System", "Vercel"],
-      href: "https://www.himcreamnaturals.com/select-table",
+      tech: ["Next.js", "React", "Tailwind CSS", "QR Ordering Flow", "Vercel"],
+      href: "https://www.himcreamnaturals.com/",
       status: "live",
     },
     {

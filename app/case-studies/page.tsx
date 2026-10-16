@@ -74,19 +74,19 @@ export default function CaseStudiesPage() {
           <span className="text-sm text-emerald-400">View case study →</span>
         </Link>
 
-        {/* ================= CARBON AI ================= */}
+        {/* ================= PARSHAGENT ================= */}
         <Link
           href="/case-studies/carbon-ai"
           className="group rounded-2xl border border-white/10 p-8 hover:border-white/20 transition bg-[#0b1220]/50"
         >
           <span className="inline-block text-xs text-amber-400 mb-2 font-semibold">
-            AI SaaS · Voice Agent
+            AI SaaS · Voice & WhatsApp CRM
           </span>
           <h2 className="text-2xl font-semibold mb-3 group-hover:underline">
-            Carbon AI — Voice Calling Agent & Analyst
+            ParshAgent — Autonomous AI Calling & WhatsApp CRM
           </h2>
           <p className="text-slate-300 mb-4">
-            An advanced AI voice calling and transcription system that automates phone calls, transcribes conversations in real-time, and analyzes sentiments with detailed summary dashboards.
+            An autonomous AI voice calling and WhatsApp CRM sales engine that automatically calls new inquiries within 60 seconds in Hindi & English, qualifies leads, and books appointments.
           </p>
           <span className="text-sm text-amber-400">View case study →</span>
         </Link>

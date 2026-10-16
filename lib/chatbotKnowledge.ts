@@ -34,7 +34,7 @@ CORE SERVICES:
    - Parsh HR: HR & employee management (attendance, payroll, leave tracking)
    - ParshCare ERP: Live clinic ERP at care.parshwebcraft.in — patient records, appointments, billing, lab workflow
    - ParshvTrack: Live field workforce GPS tracking and location monitoring dashboard
-   - Carbon AI: Voice calling AI agent and automated call analysis dashboard
+   - ParshAgent: Autonomous AI calling agent and WhatsApp CRM for sales automation (parshagent.com)
    - ParshHire: Live Applicant Tracking System (ATS) & recruitment dashboard
 
 4. Digital Marketing (SEPARATE from website — NOT included in website packages)
@@ -108,14 +108,14 @@ PORTFOLIO / CASE STUDIES:
 | Project | Type | Highlights |
 |---------|------|-----------|
 | ParshvTrack | SaaS — GPS Tracker | Field workforce tracking, dispatcher route scheduling |
-| Carbon AI | AI SaaS | AI voice calling agent, call transcription, sentiment analyst |
+| ParshAgent | AI SaaS | Autonomous AI voice calling, WhatsApp CRM, 60s lead response |
 | ParshCare ERP | Healthcare SaaS | Patient records, billing, appointment scheduling |
 | ParshHire | SaaS — Recruitment | Applicant Tracking System (ATS), job board, application flow |
 | ParshVyapar | SaaS — Inventory | Billing, stock management, GST invoicing |
 | Bahubali Hills Taxi Service | Local business website | Professional taxi booking site, online presence |
 | Mahapragya Vihar | Community platform | Jain community portal, modern design |
 | ATDC Udaipur | Clinic ERP | Streamlined operations, day-to-day management |
-| Him Cream Naturals | QR ordering system | Simplified customer ordering experience |
+| Him Cream Naturals | Brand website & QR ordering | Artisanal natural ice cream brand website & table ordering |
 | ParshLedger | SaaS — Accounting | Party balances, payment tracking, finance dashboard |
 | Parsh HR | SaaS — HR System | Attendance, payroll, employee management |
 | FreshMart | Ecommerce | Online grocery/product store |
@@ -320,7 +320,7 @@ export function getFallbackChatReply(message: string, history: HistoryMessage[] 
   }
 
   if (hasAny(text, ["portfolio", "work", "case", "dikhao", "example"])) {
-    return "🏆 Recent projects:\n\n• ParshvTrack — Field workforce GPS tracking SaaS\n• Carbon AI — Voice AI calling & analyst agent\n• ParshCare ERP — Clinic & diagnostic ERP\n• ParshHire — ATS & recruitment platform\n• ParshVyapar — Billing & inventory SaaS\n• Anand Fashion — Ecommerce catalog\n• Him Cream Naturals — QR ordering system\n\nAapki industry batao, main closest example suggest karunga.";
+    return "🏆 Recent projects:\n\n• ParshvTrack — Field workforce GPS tracking SaaS\n• ParshAgent — Autonomous AI calling & WhatsApp CRM\n• ParshCare ERP — Clinic & diagnostic ERP\n• ParshHire — ATS & recruitment platform\n• ParshVyapar — Billing & inventory SaaS\n• Anand Fashion — Ecommerce catalog\n• Him Cream Naturals — Brand website & QR ordering\n\nAapki industry batao, main closest example suggest karunga.";
   }
 
   if (hasAny(text, ["hello", "hi", "hey", "namaste", "hii"])) {

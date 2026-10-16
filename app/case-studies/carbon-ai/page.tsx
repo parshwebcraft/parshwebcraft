@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Carbon AI Case Study | ParshWebCraft",
+  title: "ParshAgent Case Study | ParshWebCraft",
   description:
-    "Case study of Carbon AI, an advanced voice calling AI agent and call sentiment analytics platform built by ParshWebCraft.",
+    "Case study of ParshAgent, an autonomous AI voice calling and WhatsApp CRM platform built by ParshWebCraft.",
 };
 
 export default function CarbonAICaseStudy() {
@@ -12,10 +12,10 @@ export default function CarbonAICaseStudy() {
     <main className="max-w-4xl mx-auto px-6 py-24">
       <header className="mb-14">
         <h1 className="text-4xl font-bold mb-4">
-          Carbon AI — Voice Calling Agent & Analyst
+          ParshAgent — Autonomous AI Calling & WhatsApp CRM
         </h1>
         <p className="text-slate-400 max-w-2xl">
-          An advanced AI voice agent dashboard designed to automate voice calling, provide real-time transcriptions, and run post-call sentiment analysis.
+          An autonomous AI sales engine designed to call leads in 60s in fluid Hindi & English, qualify customer budgets, and automate WhatsApp sales workflows.
         </p>
       </header>
 
@@ -23,7 +23,7 @@ export default function CarbonAICaseStudy() {
       <section className="mb-12">
         <h2 className="text-2xl font-semibold mb-3">Project Overview</h2>
         <p className="text-slate-400">
-          Carbon AI was built to solve the challenges of manual sales calling and customer feedback collection. By decoupling the interface from legacy telephony networks and using AI-powered voice models, the system enables businesses to initiate automated calls that sound natural, capture details, and summarize findings in a unified analytics dashboard.
+          ParshAgent (parshagent.com) was built to solve the challenge of slow lead response times for Indian businesses. By combining conversational voice AI in Hindi, English, and Hinglish with official Meta WhatsApp Cloud API integrations, the platform automatically contacts incoming inquiries within 60 seconds, qualifies their budget, and closes sales appointments without human intervention.
         </p>
       </section>
 
@@ -57,6 +57,18 @@ export default function CarbonAICaseStudy() {
           The system enables businesses to handle hundreds of concurrent automated calls with sub-second audio response latency, freeing up support teams and providing managers with deep, structured analytical summaries of customer feedback.
         </p>
       </section>
+
+      {/* Live project link */}
+      <div className="mb-12">
+        <a
+          href="https://www.parshagent.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block px-5 py-2.5 rounded-full bg-amber-400 text-black font-semibold text-sm hover:brightness-95 transition"
+        >
+          Visit ParshAgent Live (parshagent.com) →
+        </a>
+      </div>
 
       {/* Back link */}
       <Link
