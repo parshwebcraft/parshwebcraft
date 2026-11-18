@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
 const WA_HERO =
-  "https://wa.me/919521347419?text=Hi%20ParshWebCraft%2C%20I%20need%20a%20website%20for%20my%20business.%20Can%20we%20talk%3F";
+  "https://wa.me/918824960682?text=Hi%20ParshWebCraft%2C%20I%20need%20a%20website%20for%20my%20business.%20Can%20we%20talk%3F";
 
 const trustItems = [
   { icon: "🏆", label: "50+ Projects" },

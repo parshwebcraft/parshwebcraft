@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const WA_URL =
-  "https://wa.me/919521347419?text=Hi%20ParshWebCraft%2C%20I%27d%20like%20a%20free%20consultation%20for%20my%20business.";
+  "https://wa.me/918824960682?text=Hi%20ParshWebCraft%2C%20I%27d%20like%20a%20free%20consultation%20for%20my%20business.";
 
 const NEED_OPTIONS = [
   "Website Design",

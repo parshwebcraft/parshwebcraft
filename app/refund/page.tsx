@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const LAST_UPDATED = "10 June 2025";
 const COMPANY = "ParshWebCraft";
 const EMAIL = "hello@parshwebcraft.in";
-const PHONE = "+91-9521347419";
+const PHONE = "+91-8824960682";
 
 export default function RefundPolicyPage() {
   return (

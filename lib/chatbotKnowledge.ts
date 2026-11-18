@@ -11,7 +11,7 @@ const CHUNK_OVERVIEW = `
 COMPANY: ParshWebCraft
 TYPE: Premium web design, web development, SaaS, ecommerce, SEO, digital marketing, branding, and automation agency.
 LOCATION: Udaipur, Rajasthan, India.
-CONTACT: WhatsApp +91-9521347419 | hello@parshwebcraft.in | parshwebcraft.in
+CONTACT: WhatsApp +91-8824960682 | hello@parshwebcraft.in | parshwebcraft.in
 FOUNDED BY: Gauransh Jaroli
 TAGLINE: We build high-performance websites and SaaS products for businesses in Udaipur and across India — focused on SEO, speed, and real growth.
 `.trim();

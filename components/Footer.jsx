@@ -115,7 +115,7 @@ export default function Footer() {
               <div className="flex gap-2 items-center">
                 <span className="text-[#f3d07a]">📞</span>
                 <a
-                  href="https://wa.me/919521347419"
+                  href="https://wa.me/918824960682"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

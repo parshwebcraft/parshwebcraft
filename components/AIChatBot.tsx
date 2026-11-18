@@ -347,7 +347,7 @@ export default function AIChatBot() {
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="https://wa.me/919521347419"
+                href="https://wa.me/918824960682"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-green-400 transition hover:bg-green-400/10"

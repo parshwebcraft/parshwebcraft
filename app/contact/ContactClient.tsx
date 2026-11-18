@@ -12,7 +12,7 @@ export default function ContactClient() {
     setTimeout(() => setShowSuccess(false), 3000);
   }
 
-  const whatsappNumber = "919521347419";
+  const whatsappNumber = "918824960682";
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     "Hi ParshWebCraft! I want to discuss a website or SaaS App development project.",
   )}`;

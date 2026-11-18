@@ -263,7 +263,7 @@ export function TestimonialsSection() {
         {/* Google CTA */}
         <div className="text-center mt-8">
           <a
-            href="https://wa.me/919521347419?text=Hi%20ParshWebCraft%2C%20I%20saw%20your%20client%20reviews%20and%20want%20to%20discuss%20my%20project."
+            href="https://wa.me/918824960682?text=Hi%20ParshWebCraft%2C%20I%20saw%20your%20client%20reviews%20and%20want%20to%20discuss%20my%20project."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm text-[#f3d07a] hover:underline"

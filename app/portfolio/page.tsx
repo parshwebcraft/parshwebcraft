@@ -67,21 +67,6 @@ export default function PortfolioPage() {
       status: "live",
     },
     {
-      title: "Ashirwad Solar — Sustainable Energy Solutions",
-      category: "Clean Tech • Solar Energy",
-      image: "/portfolio/ashirwad-solar.png",
-      description:
-        "A high-converting website engineered for premium solar installations for residential and commercial clients across India.",
-      outcomes: [
-        "10+ Years Experience",
-        "700+ Installations",
-        "Free Quote Lead Capture",
-      ],
-      tech: ["Next.js", "React", "Tailwind CSS", "Vercel"],
-      href: "https://ashirwadsolarin.in/",
-      status: "live",
-    },
-    {
       title: "ParshVyapar — Billing & Inventory SaaS",
       category: "SaaS • Business Management",
       image: "/portfolio/parshvyapar.png",

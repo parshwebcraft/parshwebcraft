@@ -255,7 +255,7 @@ export default function RootLayout({
                 ],
                 contactPoint: {
                   "@type": "ContactPoint",
-                  telephone: "+91-9521347419",
+                  telephone: "+91-8824960682",
                   contactType: "customer support",
                   areaServed: "IN",
                   availableLanguage: ["English", "Hindi"],
@@ -269,7 +269,7 @@ export default function RootLayout({
                 logo: `${SITE_URL}/icon.png`,
                 image: `${SITE_URL}/images/social-preview.png`,
                 description: SITE_DESCRIPTION,
-                telephone: "+91-9521347419",
+                telephone: "+91-8824960682",
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Udaipur",

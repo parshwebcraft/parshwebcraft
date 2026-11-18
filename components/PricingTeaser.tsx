@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 
 const WA_URL =
-  "https://wa.me/919521347419?text=Hi%20ParshWebCraft%2C%20I%20want%20to%20know%20which%20plan%20fits%20my%20business.";
+  "https://wa.me/918824960682?text=Hi%20ParshWebCraft%2C%20I%20want%20to%20know%20which%20plan%20fits%20my%20business.";
 
 const plans = [
   {
