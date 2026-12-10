@@ -5,8 +5,11 @@
 
 import { clearMetaTrackingCookies, hasMarketingConsent } from "./consent";
 
+// Official website dataset: ParshWebCraft - Website Pixel (1158655727152625).
+// Decoupled from legacy NEXT_PUBLIC_META_PIXEL_ID (148058631610950 in Vercel env)
+// so client-side website tracking stays pinned to the dedicated website Pixel.
 export const META_PIXEL_ID =
-  process.env.NEXT_PUBLIC_META_PIXEL_ID || "1158655727152625";
+  process.env.NEXT_PUBLIC_WEBSITE_META_PIXEL_ID || "1158655727152625";
 
 const PRODUCTION_HOSTNAMES = new Set([
   "www.parshwebcraft.in",
