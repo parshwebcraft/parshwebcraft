@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { trackEvent } from "../lib/analytics";
 import { trackMetaLead } from "../lib/metaPixel";
@@ -21,13 +21,21 @@ export default function QuickEnquiryStrip() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [need, setNeed] = useState("");
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     setError("");
+
+    // Honeypot trap for bots
+    if (honeypotRef.current?.value) {
+      setSent(true);
+      return;
+    }
 
     if (!name.trim()) { setError("Please enter your name."); return; }
     if (!/^[0-9]{10}$/.test(phone.trim())) {
@@ -38,6 +46,8 @@ export default function QuickEnquiryStrip() {
     setSending(true);
     try {
       const eventId = `lead_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`;
+      const needSummary = need || "General consultation";
+      const requirementText = `Quick enquiry via homepage strip. Need: ${needSummary}`;
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -46,14 +56,23 @@ export default function QuickEnquiryStrip() {
           phone: phone.trim(),
           email: "",
           plan: need || "Not Specified",
-          requirement: `Quick enquiry via homepage strip. Need: ${need || "Not specified"}`,
-          message: "",
+          requirement: requirementText,
+          message: `Quick callback request — ${needSummary}`,
+          source: "quick-enquiry-strip",
+          website: honeypotRef.current?.value ?? "",
           eventId,
         }),
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data?.ok === false || data?.error) throw new Error();
+      if (!res.ok || data?.ok !== true || data?.error) {
+        const msg =
+          typeof data?.error === "string" && !data.error.toLowerCase().includes("database insert failed")
+            ? data.error
+            : "We couldn't submit your request right now. Please try again or WhatsApp us directly.";
+        setError(msg);
+        return;
+      }
 
       const leadContentName = need || "Quick Callback Enquiry";
       trackMetaLead(
@@ -74,7 +93,7 @@ export default function QuickEnquiryStrip() {
 
       setSent(true);
     } catch {
-      setError("Something went wrong. Please try WhatsApp directly.");
+      setError("Network error. Please try again or WhatsApp us directly.");
     } finally {
       setSending(false);
     }
@@ -104,7 +123,7 @@ export default function QuickEnquiryStrip() {
                   id="quick-enquiry-heading"
                   className="mt-2 text-2xl md:text-3xl font-bold text-white"
                 >
-                  Tell Us What You Need — We'll Call Back
+                  Tell Us What You Need — We&apos;ll Call Back
                 </h2>
                 <p className="mt-2 text-slate-400 text-sm">
                   Takes 30 seconds · No commitment · Udaipur-based team
@@ -113,6 +132,17 @@ export default function QuickEnquiryStrip() {
 
               {/* Form */}
               <form onSubmit={handleSubmit} noValidate>
+                <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", top: "-9999px" }}>
+                  <label htmlFor="qe-website">Website</label>
+                  <input
+                    id="qe-website"
+                    ref={honeypotRef}
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
                 <div className="flex flex-col md:flex-row gap-3">
                   {/* Name */}
                   <input
@@ -198,7 +228,7 @@ export default function QuickEnquiryStrip() {
             >
               <div className="text-4xl mb-3">🎉</div>
               <h3 className="text-xl font-bold text-white mb-2">
-                We've Received Your Enquiry, {name}!
+                We&apos;ve Received Your Enquiry, {name}!
               </h3>
               <p className="text-slate-400 text-sm mb-5">
                 Our team will call you back within 2 hours during business hours.

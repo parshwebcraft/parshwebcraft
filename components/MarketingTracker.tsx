@@ -8,7 +8,6 @@ import {
   trackMetaContact,
   trackMetaGetQuoteClick,
   trackMetaViewContent,
-  trackMetaWhatsAppClick,
 } from "../lib/metaPixel";
 
 const QUOTE_CTA_PHRASES = [
@@ -130,9 +129,10 @@ export default function MarketingTracker() {
         const buttonLocation = inferButtonLocation(anchor, pathname);
         const serviceCategory = inferServiceCategory(anchor, pathname);
 
-        // A. WhatsApp CTA click (Custom Event: WhatsAppClick — never treated as Lead)
+        // A. WhatsApp CTA click (Standard Event: Contact — never treated as Lead)
         if (href.includes("wa.me") || href.includes("whatsapp.com")) {
-          trackMetaWhatsAppClick({
+          trackMetaContact({
+            contact_method: "whatsapp",
             button_location: buttonLocation,
             service_category: serviceCategory,
           });

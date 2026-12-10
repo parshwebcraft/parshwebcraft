@@ -55,6 +55,7 @@ export async function POST(req) {
       plan,
       requirement,
       message,
+      source,
       recaptchaToken,
       eventId,
       // Honeypot — bots fill this, humans leave it empty
@@ -76,7 +77,7 @@ export async function POST(req) {
       );
     }
 
-    /* ── Required field validation ── */
+    /* ── Required field validation & schema mapping ── */
     const cleanName = String(name ?? "").trim().slice(0, 120);
     const cleanEmail = String(email ?? "").trim().toLowerCase().slice(0, 254);
     const cleanPhone = String(phone ?? "").trim().slice(0, 15);
@@ -84,8 +85,19 @@ export async function POST(req) {
     const cleanMessage = String(message ?? "").trim().slice(0, 2000);
     const cleanPlan = String(plan ?? "").trim().slice(0, 120);
 
-    if (!cleanName || !cleanRequirement || (!cleanEmail && !cleanPhone)) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    // Ensure both `requirement` and mandatory NOT NULL `message` column always receive valid non-empty strings
+    const effectiveRequirement = cleanRequirement || cleanMessage;
+    const effectiveMessage = cleanMessage || cleanRequirement;
+
+    const ALLOWED_SOURCES = new Set(["contact-page", "quick-enquiry-strip", "pricing-page", "service-page"]);
+    const rawSource = String(source ?? "").trim().toLowerCase();
+    const safeSource = ALLOWED_SOURCES.has(rawSource) ? rawSource : "contact-page";
+
+    if (!cleanName || !effectiveMessage || (!cleanEmail && !cleanPhone)) {
+      return NextResponse.json(
+        { error: "Please provide your name, project requirement, and either an email or 10-digit phone number." },
+        { status: 400 }
+      );
     }
 
     /* ── Email format validation ── */
@@ -114,8 +126,11 @@ export async function POST(req) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !key) {
-      // Fail gracefully — don't reveal config issues
-      return NextResponse.json({ ok: true });
+      console.error("[api/contact] Missing Supabase server configuration (URL or service role key).");
+      return NextResponse.json(
+        { error: "Enquiry service is temporarily unavailable. Please try again shortly or WhatsApp us directly." },
+        { status: 503 }
+      );
     }
     const supabase = createClient(url, key, { auth: { persistSession: false } });
 
@@ -123,39 +138,51 @@ export async function POST(req) {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
-    const { count } = await supabase
-      .from("contact_rate_limit")
-      .select("*", { count: "exact", head: true })
-      .eq("ip", ip)
-      .gte("created_at", oneHourAgo);
+    try {
+      const { count } = await supabase
+        .from("contact_rate_limit")
+        .select("*", { count: "exact", head: true })
+        .eq("ip", ip)
+        .gte("created_at", oneHourAgo);
 
-    if ((count ?? 0) >= 3) {
-      return NextResponse.json(
-        { error: "Too many submissions. Please try again in an hour or WhatsApp us directly." },
-        { status: 429 }
-      );
+      if ((count ?? 0) >= 3) {
+        return NextResponse.json(
+          { error: "Too many submissions. Please try again in an hour or WhatsApp us directly." },
+          { status: 429 }
+        );
+      }
+
+      await supabase.from("contact_rate_limit").insert([{ ip }]);
+    } catch (rlErr) {
+      console.error("[api/contact] Rate limit check warning:", rlErr?.message ?? rlErr);
     }
 
-    await supabase.from("contact_rate_limit").insert([{ ip }]);
+    /* ── Save lead to Supabase (confirmed insert) ── */
+    const { data: insertedLead, error: dbError } = await supabase
+      .from("leads")
+      .insert([
+        {
+          name: cleanName,
+          email: cleanEmail || null,
+          phone: cleanPhone || null,
+          message: effectiveMessage,
+          plan: cleanPlan || null,
+          requirement: effectiveRequirement,
+          source: safeSource,
+          status: "new",
+        },
+      ])
+      .select("id")
+      .single();
 
-    /* ── Save lead to Supabase ── */
-    const { error: dbError } = await supabase.from("leads").insert([
-      {
-        name: cleanName,
-        email: cleanEmail || null,
-        phone: cleanPhone || null,
-        message: cleanMessage || null,
-        plan: cleanPlan || null,
-        requirement: cleanRequirement,
-        source: "contact-page",
-        status: "new",
-      },
-    ]);
-
-    if (dbError) {
-      console.error("[api/contact] DB insert error:", dbError.message);
+    if (dbError || !insertedLead?.id) {
+      console.error("[api/contact] DB insert error:", {
+        message: dbError?.message ?? "No inserted row returned",
+        code: dbError?.code,
+        details: dbError?.details,
+      });
       return NextResponse.json(
-        { error: `Database insert failed: ${dbError.message}` },
+        { error: "We couldn't submit your enquiry right now. Please try again in a moment or WhatsApp us directly." },
         { status: 500 }
       );
     }
@@ -173,8 +200,8 @@ export async function POST(req) {
           <p><b>Email:</b> ${cleanEmail || "—"}</p>
           <p><b>Phone:</b> ${cleanPhone || "—"}</p>
           <p><b>Plan:</b> ${cleanPlan || "Not selected"}</p>
-          <p><b>Requirement:</b><br/>${cleanRequirement.replace(/\n/g, "<br/>")}</p>
-          ${cleanMessage ? `<p><b>Message:</b><br/>${cleanMessage.replace(/\n/g, "<br/>")}</p>` : ""}
+          <p><b>Requirement:</b><br/>${effectiveRequirement.replace(/\n/g, "<br/>")}</p>
+          ${cleanMessage ? `<p><b>Additional Notes:</b><br/>${cleanMessage.replace(/\n/g, "<br/>")}</p>` : ""}
           <hr/>
           <p style="color:#888;font-size:12px">Submitted from parshwebcraft.in</p>
         `,
@@ -237,7 +264,7 @@ export async function POST(req) {
               phone: formattedPhone,
               email: cleanEmail || null,
               city: "Udaipur",
-              customer_type: cleanRequirement || "General Enquiry",
+              customer_type: effectiveRequirement || "General Enquiry",
               budget: budget,
               status: "New",
               source: "Website"
@@ -312,7 +339,7 @@ export async function POST(req) {
       });
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, leadId: insertedLead.id });
   } catch (err) {
     console.error("[api/contact] Unhandled error:", err?.message ?? err);
     return NextResponse.json({ error: "Server error. Please try again." }, { status: 500 });

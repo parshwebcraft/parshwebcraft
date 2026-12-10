@@ -95,7 +95,11 @@ export async function POST(req) {
           { status: 409 }
         );
       }
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error("[api/newsletter] DB insert error:", error.message);
+      return NextResponse.json(
+        { error: "Unable to subscribe right now. Please try again later." },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ success: true });

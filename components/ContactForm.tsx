@@ -113,6 +113,7 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     setStatus("");
 
     // If honeypot is filled, silently pretend success (bot trap)
@@ -135,6 +136,7 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          source: "contact-page",
           recaptchaToken,
           eventId,
           // Honeypot field (empty for humans)
@@ -142,10 +144,14 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
-      if (!res.ok || data?.ok === false || data?.error) {
-        setStatus(data?.error || "Something went wrong. Please try again later.");
+      if (!res.ok || data?.ok !== true || data?.error) {
+        setStatus(
+          typeof data?.error === "string" && !data.error.toLowerCase().includes("database insert failed")
+            ? data.error
+            : "We couldn't submit your enquiry right now. Please try again or message us on WhatsApp."
+        );
         return;
       }
 

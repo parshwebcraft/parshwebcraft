@@ -38,8 +38,9 @@ export type WhatsAppClickParams = {
 };
 
 export type ContactEventParams = {
-  contact_method: "phone" | "email";
+  contact_method: "whatsapp" | "phone" | "email";
   button_location: string;
+  service_category?: string;
 };
 
 export type LeadEventParams = {
@@ -311,11 +312,17 @@ export function trackMetaWhatsAppClick(params: WhatsAppClickParams): boolean {
 
 /**
  * Standard Event: Contact
- * Tracks meaningful contact actions like click-to-call (tel:) and email (mailto:) CTAs.
+ * Tracks meaningful contact actions: WhatsApp CTA clicks, click-to-call (tel:), and email (mailto:) CTAs.
  */
 export function trackMetaContact(params: ContactEventParams): boolean {
   if (!canTrackMetaPixel()) return false;
   if (!initMetaPixel()) return false;
+
+  const categoryMap: Record<ContactEventParams["contact_method"], string> = {
+    whatsapp: "WhatsApp",
+    phone: "Phone Call",
+    email: "Email",
+  };
 
   try {
     if (typeof window.fbq === "function") {
@@ -323,10 +330,10 @@ export function trackMetaContact(params: ContactEventParams): boolean {
         "track",
         "Contact",
         sanitizeParams({
-          content_category:
-            params.contact_method === "phone" ? "Phone Call" : "Email",
+          content_category: categoryMap[params.contact_method],
           contact_method: params.contact_method,
           button_location: params.button_location,
+          service_category: params.service_category,
         })
       );
       return true;
