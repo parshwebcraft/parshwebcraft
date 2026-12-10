@@ -21,7 +21,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("leads")
-    .select("id, name, email, phone, requirement, message, plan, status, source, created_at")
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {

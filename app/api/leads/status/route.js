@@ -27,13 +27,22 @@ export async function PATCH(req) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { id, status } = body ?? {};
+  const { id, status: rawStatus } = body ?? {};
+  const status = typeof rawStatus === "string" ? rawStatus.trim().toLowerCase() : "";
 
   if (!id || !status) {
     return NextResponse.json({ error: "id and status are required" }, { status: 400 });
   }
 
-  const VALID_STATUSES = ["new", "contacted", "closed", "archived"];
+  const VALID_STATUSES = [
+    "new",
+    "contacted",
+    "qualified",
+    "converted",
+    "lost",
+    "closed",
+    "archived",
+  ];
   if (!VALID_STATUSES.includes(status)) {
     return NextResponse.json(
       { error: `Invalid status. Allowed: ${VALID_STATUSES.join(", ")}` },

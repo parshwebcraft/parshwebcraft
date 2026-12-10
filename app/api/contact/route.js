@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
 import { createClient } from "@supabase/supabase-js";
 import { sendMetaCapiEvent } from "../../../lib/metaCapi";
+import { dispatchLeadNotifications } from "../../../lib/leadNotifications";
 
 async function fetchWithTimeout(url, options = {}, timeout = 6000) {
   const controller = new AbortController();
@@ -172,7 +172,7 @@ export async function POST(req) {
           status: "new",
         },
       ])
-      .select("id")
+      .select("id, created_at")
       .single();
 
     if (dbError || !insertedLead?.id) {
@@ -187,28 +187,22 @@ export async function POST(req) {
       );
     }
 
-    /* ── Email notification via Resend ── */
+    /* ── Founder notification, customer acknowledgement & optional founder WhatsApp alert ── */
     try {
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      await resend.emails.send({
-        from: "ParshWebCraft <onboarding@resend.dev>",
-        to: [process.env.NOTIFY_EMAIL || "parshwebcraft@gmail.com"],
-        subject: `New website enquiry: ${cleanName}`,
-        html: `
-          <h2 style="color:#f3d07a">New Lead — ParshWebCraft</h2>
-          <p><b>Name:</b> ${cleanName}</p>
-          <p><b>Email:</b> ${cleanEmail || "—"}</p>
-          <p><b>Phone:</b> ${cleanPhone || "—"}</p>
-          <p><b>Plan:</b> ${cleanPlan || "Not selected"}</p>
-          <p><b>Requirement:</b><br/>${effectiveRequirement.replace(/\n/g, "<br/>")}</p>
-          ${cleanMessage ? `<p><b>Additional Notes:</b><br/>${cleanMessage.replace(/\n/g, "<br/>")}</p>` : ""}
-          <hr/>
-          <p style="color:#888;font-size:12px">Submitted from parshwebcraft.in</p>
-        `,
+      await dispatchLeadNotifications({
+        leadId: String(insertedLead.id),
+        name: cleanName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        plan: cleanPlan,
+        requirement: effectiveRequirement,
+        message: cleanMessage,
+        source: safeSource,
+        submittedAtIso: insertedLead.created_at || new Date().toISOString(),
       });
-    } catch (mailErr) {
-      // Don't block the response if email fails
-      console.error("[api/contact] Email error:", mailErr?.message ?? mailErr);
+    } catch (notifyErr) {
+      // Notification errors must never lose or fail a successfully persisted lead
+      console.error("[api/contact] Lead notification dispatch error:", notifyErr?.message ?? notifyErr);
     }
     /* ── Forward lead details to Carbon AI CRM ── */
     try {
