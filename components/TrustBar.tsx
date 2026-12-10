@@ -266,6 +266,8 @@ export function TestimonialsSection() {
             href="https://wa.me/918824960682?text=Hi%20ParshWebCraft%2C%20I%20saw%20your%20client%20reviews%20and%20want%20to%20discuss%20my%20project."
             target="_blank"
             rel="noopener noreferrer"
+            data-wa-location="testimonials_section"
+            data-wa-category="project_discussion"
             className="inline-flex items-center gap-2 text-sm text-[#f3d07a] hover:underline"
           >
             <span>Discuss your project on WhatsApp</span>

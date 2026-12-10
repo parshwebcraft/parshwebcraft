@@ -341,6 +341,7 @@ export default function PortfolioPage() {
                   <Link
                     href={p.href}
                     target="_blank"
+                    data-project-name={p.title}
                     className="inline-block mt-4 text-sm text-[#f3d07a] hover:underline"
                   >
                     View live project →

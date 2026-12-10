@@ -1,9 +1,10 @@
 // lib/analytics.ts
+// GA4 & Google Tag Manager tracking helpers.
+// Meta Pixel tracking is managed separately in lib/metaPixel.ts with consent & domain safeguards.
 
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-// Track PageViews across analytics tools
+// Track PageViews across GA4 & GTM dataLayer
 export const pageview = (url: string) => {
   if (typeof window !== "undefined") {
     // 1. Google Analytics
@@ -13,12 +14,7 @@ export const pageview = (url: string) => {
       });
     }
 
-    // 2. Meta Pixel
-    if (window.fbq && META_PIXEL_ID) {
-      window.fbq("track", "PageView");
-    }
-
-    // 3. Google Tag Manager Custom SPA Pageview Trigger
+    // 2. Google Tag Manager Custom SPA Pageview Trigger
     if (window.dataLayer) {
       window.dataLayer.push({
         event: "page_view",
@@ -33,48 +29,17 @@ interface EventParams {
   category?: string;
   label?: string;
   value?: number;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
-// Track Specific Standard / Custom Events
+// Track Specific Events in GA4 & GTM
 export const trackEvent = (
   eventName: string,
   params: EventParams = {},
-  pixelOptions: { eventID?: string } = {}
+  options: { eventID?: string } = {}
 ) => {
   if (typeof window !== "undefined") {
-    // 1. Meta Pixel
-    if (window.fbq && META_PIXEL_ID) {
-      // Standard events list mapping to fbq track call, others use trackCustom
-      const standardEvents = [
-        "PageView",
-        "ViewContent",
-        "Search",
-        "AddToCart",
-        "AddToWishlist",
-        "InitiateCheckout",
-        "AddPaymentInfo",
-        "Purchase",
-        "Lead",
-        "CompleteRegistration",
-        "Contact",
-        "CustomizeProduct",
-        "Donate",
-        "FindLocation",
-        "Schedule",
-        "StartTrial",
-        "SubmitApplication",
-        "Subscribe",
-      ];
-
-      if (standardEvents.includes(eventName)) {
-        window.fbq("track", eventName, params, pixelOptions);
-      } else {
-        window.fbq("trackCustom", eventName, params, pixelOptions);
-      }
-    }
-
-    // 2. Google Analytics / Tag Manager
+    // 1. Google Analytics / Tag Manager
     if (window.gtag && GA_ID) {
       window.gtag("event", eventName, params);
     }
@@ -83,13 +48,13 @@ export const trackEvent = (
       window.dataLayer.push({
         event: eventName,
         ...params,
-        ...(pixelOptions.eventID ? { event_id: pixelOptions.eventID } : {}),
+        ...(options.eventID ? { event_id: options.eventID } : {}),
       });
     }
   }
 };
 
-// Track CTA Button clicks specifically
+// Track CTA Button clicks in GA4 / GTM
 export const trackCtaClick = (ctaName: string, destination?: string) => {
   trackEvent("cta_click", {
     cta_name: ctaName,
@@ -100,8 +65,7 @@ export const trackCtaClick = (ctaName: string, destination?: string) => {
 // Global TypeScript type safety definitions for scripts
 declare global {
   interface Window {
-    gtag?: (...args: any[]) => void;
-    fbq?: (...args: any[]) => void;
-    dataLayer?: any[];
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
   }
 }

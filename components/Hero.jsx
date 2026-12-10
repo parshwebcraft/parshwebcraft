@@ -211,6 +211,8 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               id="hero-whatsapp-cta"
+              data-wa-location="hero"
+              data-wa-category="website_consultation"
               className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition"
             >
               <span className="w-2 h-2 rounded-full bg-[#25D366] inline-block" aria-hidden />

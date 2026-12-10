@@ -47,6 +47,8 @@ export default function FloatingCTA() {
           target="_blank"
           rel="noreferrer"
           id="floating-whatsapp-cta"
+          data-wa-location="floating_cta"
+          data-wa-category="general_consultation"
           aria-label="Chat with ParshWebCraft on WhatsApp"
           className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_18px_rgba(37,211,102,0.45)] transition hover:-translate-y-1 wa-pulse-dot"
           onClick={() => setShowTooltip(false)}

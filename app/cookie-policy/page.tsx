@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ManageCookiesButton from "@/components/ManageCookiesButton";
 
 export const metadata: Metadata = {
   title: "Cookie Policy | ParshWebCraft",
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
     "ParshWebCraft Cookie Policy — learn what cookies we use, why, and how to control them.",
 };
 
-const LAST_UPDATED = "10 June 2025";
+const LAST_UPDATED = "10 December 2026";
 const COMPANY = "ParshWebCraft";
 const EMAIL = "hello@parshwebcraft.in";
 const WEBSITE = "https://www.parshwebcraft.in";
@@ -79,10 +80,32 @@ export default function CookiePolicyPage() {
               </div>
             </div>
 
+            {/* Marketing & Advertising */}
+            <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden">
+              <div className="bg-[#f3d07a14] border-b border-white/5 px-5 py-3">
+                <h3 className="font-semibold text-white">2.3 Marketing &amp; Conversion Tracking Cookies</h3>
+                <p className="text-xs text-slate-400 mt-0.5">Optional — enabled only after your affirmative consent</p>
+              </div>
+              <div className="px-5 py-4 space-y-3 text-sm">
+                <div>
+                  <p><strong className="text-slate-200">_fbp, _fbc (Meta Pixel — ParshWebCraft - Website Pixel)</strong></p>
+                  <p className="text-slate-400">
+                    Used to measure Meta advertising effectiveness and conversion events (such as page views,
+                    service/portfolio views, consultation CTA clicks, and confirmed enquiry form submissions)
+                    strictly on <strong className="text-slate-300">parshwebcraft.in</strong>. Meta Pixel is
+                    disabled by default until you opt in via our Cookie Preferences controls, does not enable
+                    automatic advanced matching, and never receives contact form message contents, phone numbers,
+                    email addresses, or admin dashboard activity.
+                  </p>
+                  <p className="text-slate-500 text-xs mt-0.5">Provider: Meta Platforms, Inc. | Duration: Up to 90 days</p>
+                </div>
+              </div>
+            </div>
+
             {/* Security */}
             <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden">
               <div className="bg-[#f3d07a14] border-b border-white/5 px-5 py-3">
-                <h3 className="font-semibold text-white">2.3 Security &amp; Fraud Prevention</h3>
+                <h3 className="font-semibold text-white">2.4 Security &amp; Fraud Prevention</h3>
                 <p className="text-xs text-slate-400 mt-0.5">Protect against spam and abuse</p>
               </div>
               <div className="px-5 py-4 space-y-3 text-sm">
@@ -97,13 +120,20 @@ export default function CookiePolicyPage() {
             {/* Functional */}
             <div className="rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden">
               <div className="bg-[#f3d07a14] border-b border-white/5 px-5 py-3">
-                <h3 className="font-semibold text-white">2.4 Local Storage (Not Cookies)</h3>
-                <p className="text-xs text-slate-400 mt-0.5">Browser-side storage for UX preferences</p>
+                <h3 className="font-semibold text-white">2.5 Local Storage &amp; Consent Storage</h3>
+                <p className="text-xs text-slate-400 mt-0.5">Browser-side storage for UX and privacy preferences</p>
               </div>
-              <div className="px-5 py-4 text-sm">
-                <p><strong className="text-slate-200">sessionStorage (Admin login)</strong></p>
-                <p className="text-slate-400">Temporarily stores failed login attempt count to prevent brute-force attacks. Cleared when the browser tab is closed.</p>
-                <p className="text-slate-500 text-xs mt-0.5">Provider: {COMPANY} | Duration: Browser session only</p>
+              <div className="px-5 py-4 space-y-3 text-sm">
+                <div>
+                  <p><strong className="text-slate-200">pwc_cookie_consent_v1 / pwc_consent</strong></p>
+                  <p className="text-slate-400">Stores your cookie and marketing tracking consent choices for 180 days so your preferences are respected across visits.</p>
+                  <p className="text-slate-500 text-xs mt-0.5">Provider: {COMPANY} | Duration: 180 days</p>
+                </div>
+                <div>
+                  <p><strong className="text-slate-200">sessionStorage (Admin login)</strong></p>
+                  <p className="text-slate-400">Temporarily stores failed login attempt count to prevent brute-force attacks. Cleared when the browser tab is closed.</p>
+                  <p className="text-slate-500 text-xs mt-0.5">Provider: {COMPANY} | Duration: Browser session only</p>
+                </div>
               </div>
             </div>
           </section>
@@ -125,6 +155,12 @@ export default function CookiePolicyPage() {
                 <strong>Supabase</strong>:{" "}
                 <a href="https://supabase.com/privacy" target="_blank" rel="noreferrer" className="text-[#f3d07a] hover:underline text-sm">
                   supabase.com/privacy
+                </a>
+              </li>
+              <li>
+                <strong>Meta Platforms, Inc. (Meta Pixel)</strong>:{" "}
+                <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noreferrer" className="text-[#f3d07a] hover:underline text-sm">
+                  facebook.com/privacy/policy
                 </a>
               </li>
               <li>
@@ -161,6 +197,17 @@ export default function CookiePolicyPage() {
                 Google Analytics Opt-out Browser Add-on
               </a>.
             </p>
+
+            <h3 className="text-lg font-semibold text-white mb-2 mt-5">4.3 Manage or Withdraw Marketing Consent (Meta Pixel)</h3>
+            <p>
+              You can accept, reject, or withdraw consent for Meta advertising and conversion tracking
+              at any time using our preference controls below or via the &ldquo;Cookie Preferences&rdquo; link in
+              the website footer. You may also manage ad personalization directly in{" "}
+              <a href="https://www.facebook.com/ads/preferences" target="_blank" rel="noreferrer" className="text-[#f3d07a] hover:underline">
+                Meta Ad Preferences
+              </a>.
+            </p>
+            <ManageCookiesButton />
           </section>
 
           <section>

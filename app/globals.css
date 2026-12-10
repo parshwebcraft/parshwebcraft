@@ -111,3 +111,14 @@ body {
   position: relative;
 }
 
+/* ---- ACCESSIBLE MODAL DIALOG SCROLL CONTAINMENT ---- */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(2, 4, 14, 0.72);
+  backdrop-filter: blur(4px);
+}
+

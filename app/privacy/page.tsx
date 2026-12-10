@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "ParshWebCraft Privacy Policy — how we collect, use, and protect your personal data in compliance with the Information Technology Act, 2000 and applicable Indian privacy laws.",
 };
 
-const LAST_UPDATED = "10 June 2025";
+const LAST_UPDATED = "10 December 2026";
 const COMPANY = "ParshWebCraft";
 const EMAIL = "hello@parshwebcraft.in";
 const PHONE = "+91-8824960682";
@@ -76,6 +76,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>Device information</strong>: Device type, screen resolution, language settings</li>
               <li><strong>Cookies and tracking</strong>: As described in our <Link href="/cookie-policy" className="text-[#f3d07a] hover:underline">Cookie Policy</Link></li>
               <li><strong>Analytics data</strong>: Aggregated usage statistics via Google Analytics</li>
+              <li><strong>Conversion &amp; advertising measurement (with consent only)</strong>: Non-personally identifiable page views, service/portfolio views, and enquiry conversion events measured via Meta Pixel (only after affirmative marketing cookie consent)</li>
             </ul>
 
             <h3 className="text-lg font-semibold text-white mb-2 mt-6">2.3 Sensitive Personal Data</h3>
@@ -96,6 +97,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>To deliver services</strong>: Fulfilling contracts for website development, marketing, or software projects</li>
               <li><strong>To send newsletters</strong>: Sending business tips and updates (only with your consent; you may unsubscribe at any time)</li>
               <li><strong>To improve our services</strong>: Analysing how visitors use our website to improve user experience</li>
+              <li><strong>Advertising &amp; conversion measurement (with consent)</strong>: Measuring the effectiveness of Meta (Facebook/Instagram) ad campaigns and website enquiries using Meta Pixel only when you affirmatively opt in to marketing cookies</li>
               <li><strong>To comply with legal obligations</strong>: Maintaining records as required by applicable Indian law</li>
               <li><strong>To prevent fraud and abuse</strong>: Detecting and preventing spam, bots, and fraudulent use of our forms</li>
             </ul>
@@ -110,7 +112,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-xl font-bold text-white mb-4">4. Legal Basis for Processing</h2>
             <p>We process your data on the following bases:</p>
             <ul className="list-disc list-inside mt-2 space-y-1">
-              <li><strong>Consent</strong>: For newsletter subscriptions and non-essential cookies</li>
+              <li><strong>Consent</strong>: For newsletter subscriptions, marketing cookies, and Meta Pixel conversion tracking</li>
               <li><strong>Contractual necessity</strong>: To deliver services you have requested</li>
               <li><strong>Legitimate interests</strong>: For website analytics, fraud prevention, and improving our services</li>
               <li><strong>Legal obligation</strong>: Where required by Indian law (e.g., GST record-keeping)</li>
@@ -128,6 +130,7 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc list-inside mt-2 space-y-1">
               <li><strong>Supabase Inc.</strong> — Database and authentication services (US-based; data stored per their Privacy Policy)</li>
               <li><strong>Google LLC</strong> — Analytics (Google Analytics), reCAPTCHA spam protection, and Google Workspace</li>
+              <li><strong>Meta Platforms, Inc.</strong> — Advertising conversion measurement via Meta Pixel on parshwebcraft.in strictly after your affirmative marketing consent (automatic advanced matching is disabled, and form contents, email addresses, phone numbers, credentials, and private admin routes are never sent to Meta Pixel)</li>
               <li><strong>Resend / email providers</strong> — Transactional email notifications</li>
               <li><strong>OpenAI</strong> — AI chatbot responses (messages processed per OpenAI Privacy Policy)</li>
               <li><strong>Vercel Inc.</strong> — Website hosting and deployment infrastructure</li>
@@ -196,7 +199,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>Access</strong>: Request a copy of the personal data we hold about you</li>
               <li><strong>Correction</strong>: Request correction of inaccurate or incomplete data</li>
               <li><strong>Deletion</strong>: Request erasure of your personal data (subject to our legal retention obligations)</li>
-              <li><strong>Withdrawal of consent</strong>: Withdraw consent for newsletter communications at any time</li>
+              <li><strong>Withdrawal of consent</strong>: Withdraw consent for newsletter communications or Meta advertising/conversion tracking cookies at any time via our <Link href="/cookie-policy" className="text-[#f3d07a] hover:underline">Cookie Policy</Link> or the &ldquo;Cookie Preferences&rdquo; button in the footer</li>
               <li><strong>Grievance redressal</strong>: Lodge a complaint with our Grievance Officer</li>
             </ul>
             <p className="mt-3">

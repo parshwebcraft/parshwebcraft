@@ -174,6 +174,8 @@ export default function PricingTeaser() {
             href={WA_URL}
             target="_blank"
             rel="noopener noreferrer"
+            data-wa-location="pricing_teaser"
+            data-wa-category="pricing_consultation"
             className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white transition"
           >
             <span>Not sure which plan fits you?</span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Image from "next/image";
 import { Instagram, Facebook, Linkedin, Mail, MapPin } from "lucide-react";
+import { openCookiePreferences } from "../lib/consent";
 
 const FOOTER_LINKS = {
   services: [
@@ -118,6 +119,8 @@ export default function Footer() {
                   href="https://wa.me/918824960682"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-wa-location="footer"
+                  data-wa-category="general_contact"
                 >
                   Chat on WhatsApp
                 </a>
@@ -241,6 +244,13 @@ export default function Footer() {
             <Link href="/terms" className="hover:text-[#f3d07a] transition">Terms &amp; Conditions</Link>
             <Link href="/refund" className="hover:text-[#f3d07a] transition">Refund Policy</Link>
             <Link href="/cookie-policy" className="hover:text-[#f3d07a] transition">Cookie Policy</Link>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="hover:text-[#f3d07a] transition cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
           </div>
           <div className="flex flex-col md:flex-row justify-between gap-2 text-xs text-slate-500">
             <span>© {new Date().getFullYear()} ParshWebCraft. All rights reserved.</span>

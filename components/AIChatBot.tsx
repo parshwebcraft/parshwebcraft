@@ -350,6 +350,8 @@ export default function AIChatBot() {
                 href="https://wa.me/918824960682"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-location="ai_chatbot_header"
+                data-wa-category="chatbot_escalation"
                 className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-green-400 transition hover:bg-green-400/10"
               >
                 WhatsApp

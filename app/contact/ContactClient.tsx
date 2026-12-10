@@ -34,6 +34,8 @@ export default function ContactClient() {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
+            data-wa-location="contact_page"
+            data-wa-category="project_enquiry"
             className="bg-[#25D366] text-black px-6 py-3 rounded-lg font-semibold"
           >
             Chat on WhatsApp

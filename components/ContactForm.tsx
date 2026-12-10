@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { trackEvent } from "../lib/analytics";
+import { trackMetaLead } from "../lib/metaPixel";
 
 // Extend Window to include the Google reCAPTCHA global (injected by their script)
 declare global {
@@ -143,14 +144,25 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
 
       const data = await res.json();
 
-      if (!res.ok) {
+      if (!res.ok || data?.ok === false || data?.error) {
         setStatus(data?.error || "Something went wrong. Please try again later.");
         return;
       }
 
-      // Trigger client-side Meta Pixel & GA4 conversion tracking event (with matching CAPI eventID)
+      const leadContentName = form.plan || "General Enquiry";
+
+      // Trigger Meta Pixel Lead ONLY after backend confirms successful enquiry submission
+      trackMetaLead(
+        {
+          content_name: leadContentName,
+          content_category: "Contact Form",
+        },
+        eventId
+      );
+
+      // Preserve GA4 conversion tracking event
       trackEvent("Lead", {
-        content_name: form.plan || "General Enquiry",
+        content_name: leadContentName,
         content_category: "Contact Form",
         value: 100,
         currency: "INR"

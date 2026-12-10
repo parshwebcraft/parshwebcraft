@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { trackEvent } from "../lib/analytics";
+import { trackMetaLead } from "../lib/metaPixel";
 
 const WA_URL =
   "https://wa.me/918824960682?text=Hi%20ParshWebCraft%2C%20I%27d%20like%20a%20free%20consultation%20for%20my%20business.";
@@ -35,6 +37,7 @@ export default function QuickEnquiryStrip() {
 
     setSending(true);
     try {
+      const eventId = `lead_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`;
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -45,10 +48,30 @@ export default function QuickEnquiryStrip() {
           plan: need || "Not Specified",
           requirement: `Quick enquiry via homepage strip. Need: ${need || "Not specified"}`,
           message: "",
+          eventId,
         }),
       });
 
-      if (!res.ok) throw new Error();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data?.ok === false || data?.error) throw new Error();
+
+      const leadContentName = need || "Quick Callback Enquiry";
+      trackMetaLead(
+        {
+          content_name: leadContentName,
+          content_category: "Quick Enquiry Strip",
+        },
+        eventId
+      );
+      trackEvent(
+        "Lead",
+        {
+          content_name: leadContentName,
+          content_category: "Quick Enquiry Strip",
+        },
+        { eventID: eventId }
+      );
+
       setSent(true);
     } catch {
       setError("Something went wrong. Please try WhatsApp directly.");
@@ -157,6 +180,8 @@ export default function QuickEnquiryStrip() {
                   href={WA_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-wa-location="quick_enquiry_strip"
+                  data-wa-category="quick_enquiry"
                   className="text-[#25D366] font-semibold hover:underline"
                 >
                   WhatsApp us directly →
@@ -183,6 +208,8 @@ export default function QuickEnquiryStrip() {
                 href={WA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-location="quick_enquiry_strip_success"
+                data-wa-category="quick_enquiry"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] text-white font-semibold text-sm hover:brightness-95 transition"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
