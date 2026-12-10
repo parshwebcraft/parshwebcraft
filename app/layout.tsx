@@ -81,6 +81,9 @@ export const metadata: Metadata = {
 
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
+    other: {
+      "facebook-domain-verification": "zau2h3ictjbqbmcd2h7o9704ugj884",
+    },
   },
 
   other: {
