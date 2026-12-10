@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { Resend } from "resend";
+import { escapeHtml } from "@/lib/leadNotifications";
 
 function getSupabaseAdmin() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -129,46 +130,67 @@ export async function POST(req) {
     if (process.env.RESEND_API_KEY) {
       try {
         const resend = new Resend(process.env.RESEND_API_KEY);
+        const fromAddress =
+          process.env.RESEND_FROM_EMAIL?.trim() ||
+          process.env.EMAIL_FROM?.trim() ||
+          "ParshWebCraft Careers <onboarding@resend.dev>";
+
+        const safeName = escapeHtml(cleanName);
+        const safeJobTitle = escapeHtml(jobTitle);
+        const safeEmail = escapeHtml(user.email || "");
+        const safePhone = escapeHtml(cleanPhone);
+        const safeResume = escapeHtml(cleanResume);
+        const safePortfolio = escapeHtml(cleanPortfolio);
+        const safeLinkedin = escapeHtml(cleanLinkedin);
+        const safeGithub = escapeHtml(cleanGithub);
+        const safeMessage = escapeHtml(cleanMessage).replace(/\n/g, "<br/>");
 
         // A. Email to Candidate (receipt confirmation)
-        await resend.emails.send({
-          from: "ParshWebCraft Careers <onboarding@resend.dev>",
+        const { error: candidateMailErr } = await resend.emails.send({
+          from: fromAddress,
           to: [user.email],
           subject: `Application Received: ${jobTitle} | ParshWebCraft`,
           html: `
             <div style="font-family:sans-serif;max-width:600px;line-height:1.6;color:#333">
               <h2 style="color:#f3d07a">Application Received!</h2>
-              <p>Hi ${cleanName},</p>
-              <p>Thank you for applying for the <b>${jobTitle}</b> position at ParshWebCraft.</p>
+              <p>Hi ${safeName},</p>
+              <p>Thank you for applying for the <b>${safeJobTitle}</b> position at ParshWebCraft.</p>
               <p>We have successfully received your resume and application details. Our hiring team is reviewing profiles, and we will contact you if your experience aligns with our requirements.</p>
               <hr style="border:none;border-top:1px solid #eee;margin:20px 0"/>
               <p style="font-size:12px;color:#888">This is an automated receipt confirmation from ParshWebCraft Careers.</p>
             </div>
           `,
         });
+        if (candidateMailErr) {
+          console.error("[api/careers/apply] Candidate email error:", candidateMailErr);
+        }
 
         // B. Email to Admin (alerting of new application)
-        await resend.emails.send({
-          from: "ParshWebCraft Careers <onboarding@resend.dev>",
+        const { error: adminMailErr } = await resend.emails.send({
+          from: fromAddress,
           to: [process.env.NOTIFY_EMAIL || "parshwebcraft@gmail.com"],
+          replyTo: user.email || undefined,
           subject: `New Job Application: ${cleanName} (${jobTitle})`,
           html: `
             <div style="font-family:sans-serif;max-width:600px;line-height:1.6;color:#333">
               <h2 style="color:#f3d07a">New Candidate Application</h2>
-              <p><b>Role Applied:</b> ${jobTitle}</p>
-              <p><b>Candidate Name:</b> ${cleanName}</p>
-              <p><b>Email:</b> ${user.email}</p>
-              <p><b>Phone:</b> ${cleanPhone}</p>
-              <p><b>Resume Link:</b> <a href="${cleanResume}" target="_blank">Download Resume</a></p>
-              ${cleanPortfolio ? `<p><b>Portfolio:</b> <a href="${cleanPortfolio}" target="_blank">${cleanPortfolio}</a></p>` : ""}
-              ${cleanLinkedin ? `<p><b>LinkedIn:</b> <a href="${cleanLinkedin}" target="_blank">${cleanLinkedin}</a></p>` : ""}
-              ${cleanGithub ? `<p><b>GitHub:</b> <a href="${cleanGithub}" target="_blank">${cleanGithub}</a></p>` : ""}
-              ${cleanMessage ? `<p><b>Message:</b><br/>${cleanMessage.replace(/\n/g, "<br/>")}</p>` : ""}
+              <p><b>Role Applied:</b> ${safeJobTitle}</p>
+              <p><b>Candidate Name:</b> ${safeName}</p>
+              <p><b>Email:</b> ${safeEmail}</p>
+              <p><b>Phone:</b> ${safePhone}</p>
+              <p><b>Resume Link:</b> <a href="${safeResume}" target="_blank">Download Resume</a></p>
+              ${cleanPortfolio ? `<p><b>Portfolio:</b> <a href="${safePortfolio}" target="_blank">${safePortfolio}</a></p>` : ""}
+              ${cleanLinkedin ? `<p><b>LinkedIn:</b> <a href="${safeLinkedin}" target="_blank">${safeLinkedin}</a></p>` : ""}
+              ${cleanGithub ? `<p><b>GitHub:</b> <a href="${safeGithub}" target="_blank">${safeGithub}</a></p>` : ""}
+              ${cleanMessage ? `<p><b>Message:</b><br/>${safeMessage}</p>` : ""}
               <hr style="border:none;border-top:1px solid #eee;margin:20px 0"/>
               <p style="font-size:12px;color:#888">Submitted via parshwebcraft.in/careers</p>
             </div>
           `,
         });
+        if (adminMailErr) {
+          console.error("[api/careers/apply] Admin email error:", adminMailErr);
+        }
       } catch (mailErr) {
         console.error("[api/careers/apply] Email notification failed:", mailErr?.message ?? mailErr);
       }
