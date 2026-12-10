@@ -15,6 +15,9 @@ const QUOTE_CTA_PHRASES = [
   "get quote",
   "get a quote",
   "free quote",
+  "get a free quote",
+  "get a design quote",
+  "get a free design quote",
   "request quote",
   "request proposal",
   "get free consultation",
@@ -32,6 +35,13 @@ const QUOTE_CTA_PHRASES = [
   "get started",
   "book a call",
 ];
+
+function matchesQuoteCta(lowerText: string): string | undefined {
+  const phrase = QUOTE_CTA_PHRASES.find((p) => lowerText.includes(p));
+  if (phrase) return phrase;
+  if (/\b(quote|proposal)\b/.test(lowerText)) return "quote_cta";
+  return undefined;
+}
 
 const GA_CTA_PHRASES = [
   ...QUOTE_CTA_PHRASES,
@@ -166,9 +176,7 @@ export default function MarketingTracker() {
 
         // E. Quote / Proposal / Consultation CTA click (Custom Event: GetQuoteClick)
         const lowerText = text.toLowerCase();
-        const matchedQuote = QUOTE_CTA_PHRASES.find((phrase) =>
-          lowerText.includes(phrase)
-        );
+        const matchedQuote = matchesQuoteCta(lowerText);
         if (matchedQuote || anchor.dataset.metaEvent === "GetQuoteClick") {
           trackMetaGetQuoteClick({
             button_location: buttonLocation,
@@ -202,9 +210,7 @@ export default function MarketingTracker() {
         const buttonLocation = inferButtonLocation(button, pathname);
         const serviceCategory = inferServiceCategory(button, pathname);
 
-        const matchedQuote = QUOTE_CTA_PHRASES.find((phrase) =>
-          lowerText.includes(phrase)
-        );
+        const matchedQuote = matchesQuoteCta(lowerText);
         if (matchedQuote || button.dataset.metaEvent === "GetQuoteClick") {
           trackMetaGetQuoteClick({
             button_location: buttonLocation,
